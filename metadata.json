@@ -1,0 +1,6 @@
+{
+  "name": "MAKHMAALI STORE",
+  "description": "Discover More. Live Better. Shop organic wellness essentials, PCSIR-verified Himalayan Shilajit, Tumuro Wild Thyme herbal tea, and winter wear across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
