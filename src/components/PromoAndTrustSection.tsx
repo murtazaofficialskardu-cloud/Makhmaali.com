@@ -29,8 +29,8 @@ export function PromoAndTrustSection({ onExploreCategory }: PromoAndTrustSection
             <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-balance">
               Winter Collection
             </h3>
-            <p className="mt-2 text-sm text-[#F7F5EF]/80">
-              Stay warm outdoors with our knitted beanie cap & face mask set, with Women’s winter wear coming soon.
+            <p className="mt-2 text-sm text-[#F7F5EF]/85">
+              Stay warm with thermal knits & cold-weather essentials.
             </p>
             <button
               type="button"
@@ -60,7 +60,7 @@ export function PromoAndTrustSection({ onExploreCategory }: PromoAndTrustSection
               Organic & Wellness
             </h3>
             <p className="mt-2 text-sm text-[#252525]/80">
-              PCSIR-certified Himalayan Shilajit (30g) and handpicked Tumuro wild thyme tea — limited launch offers active.
+              Pure mountain herbs & lab-verified natural essentials.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <button
@@ -85,53 +85,53 @@ export function PromoAndTrustSection({ onExploreCategory }: PromoAndTrustSection
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 rounded-xl bg-white border border-[#252525]/10 p-5 sm:p-6">
-        <div className="flex items-start gap-3">
-          <Truck className="w-5 h-5 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <Truck className="w-5 h-5 text-[#0B3D26] shrink-0" aria-hidden="true" />
           <div>
             <h4 className="font-display text-sm font-bold text-[#252525]">
-              Cash on Delivery
+              Nationwide COD
             </h4>
-            <p className="text-xs text-[#252525]/70 mt-0.5">
-              Pay conveniently at your doorstep anywhere in Pakistan.
+            <p className="text-xs text-[#252525]/70">
+              Pay at your doorstep across Pakistan
             </p>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <ShieldCheck className="w-5 h-5 text-[#0B3D26] shrink-0" aria-hidden="true" />
           <div>
             <h4 className="font-display text-sm font-bold text-[#252525]">
-              PCSIR Lab Verified
+              Quality Verified
             </h4>
-            <p className="text-xs text-[#252525]/70 mt-0.5">
-              Shilajit resin independently tested & certified for purity.
+            <p className="text-xs text-[#252525]/70">
+              PCSIR lab-tested & curated standards
             </p>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <Leaf className="w-5 h-5 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <Leaf className="w-5 h-5 text-[#0B3D26] shrink-0" aria-hidden="true" />
           <div>
             <h4 className="font-display text-sm font-bold text-[#252525]">
-              100% Natural & Organic
+              Easy Returns
             </h4>
-            <p className="text-xs text-[#252525]/70 mt-0.5">
-              Clean mountain botanicals and pure natural ingredients.
+            <p className="text-xs text-[#252525]/70">
+              48-hour damage & exchange support
             </p>
           </div>
         </div>
 
-        <div className="flex items-start gap-3">
-          <MessageCircle className="w-5 h-5 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="flex items-center gap-3">
+          <MessageCircle className="w-5 h-5 text-[#0B3D26] shrink-0" aria-hidden="true" />
           <div>
             <h4 className="font-display text-sm font-bold text-[#252525]">
-              WhatsApp Assistance
+              WhatsApp Support
             </h4>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 mt-1 text-xs font-semibold text-[#0B3D26] hover:underline"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0B3D26] hover:underline"
             >
               <span>Chat on WhatsApp</span>
               <ArrowRight className="w-3 h-3" aria-hidden="true" />

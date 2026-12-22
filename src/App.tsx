@@ -113,8 +113,8 @@ export default function App() {
     }
   };
 
-  const handleQuickAdd = (product: Product) => {
-    handleAddToCart(product, product.variants[0].id, 1, false);
+  const handleQuickAdd = (product: Product, variantId?: string) => {
+    handleAddToCart(product, variantId ?? product.variants[0].id, 1, false);
   };
 
   const handleToggleWishlist = (productId: string) => {

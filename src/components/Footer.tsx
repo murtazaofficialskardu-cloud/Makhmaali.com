@@ -59,7 +59,7 @@ export function Footer({
               </div>
             </div>
             <p className="text-sm text-[#F7F5EF]/80 leading-relaxed max-w-sm">
-              Organic wellness essentials, PCSIR-certified Himalayan Shilajit, Tumuro wild thyme tea, and winter wear crafted for everyday living across Pakistan.
+              Lifestyle, organic wellness, beauty, and seasonal essentials delivered across Pakistan.
             </p>
             <p className="text-xs text-[#F7F5EF]/70">
               Email: {STORE_CONFIG.supportEmail}
@@ -96,10 +96,13 @@ export function Footer({
               <li>
                 <button
                   type="button"
-                  onClick={() => onScrollToSection('upcoming')}
+                  onClick={() => {
+                    onSelectCategory('all');
+                    onScrollToSection('catalog');
+                  }}
                   className="hover:text-white transition-colors"
                 >
-                  Coming Soon
+                  Launching Soon
                 </button>
               </li>
               <li>
@@ -155,7 +158,7 @@ export function Footer({
                   type="button"
                   onClick={() => {
                     onSelectCategory('makeup-beauty');
-                    onScrollToSection('upcoming');
+                    onScrollToSection('catalog');
                   }}
                   className="hover:text-white transition-colors"
                 >
@@ -167,7 +170,7 @@ export function Footer({
                   type="button"
                   onClick={() => {
                     onSelectCategory('kitchen-home');
-                    onScrollToSection('upcoming');
+                    onScrollToSection('catalog');
                   }}
                   className="hover:text-white transition-colors"
                 >
@@ -183,7 +186,7 @@ export function Footer({
                 Customer Care & Updates
               </h3>
               <p className="mt-1 text-xs text-[#F7F5EF]/80">
-                Get restock alerts and new launch announcements directly from MAKHMAALI STORE.
+                Restock alerts and new category launches.
               </p>
             </div>
 

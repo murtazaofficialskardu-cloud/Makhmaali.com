@@ -5,6 +5,8 @@ export type CategoryId =
   | 'makeup-beauty'
   | 'kitchen-home';
 
+export type SortOption = 'featured' | 'price-asc' | 'discount-desc';
+
 export interface ProductVariant {
   id: string;
   label: string;

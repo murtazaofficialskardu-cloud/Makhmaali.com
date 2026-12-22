@@ -3,13 +3,16 @@ import assert from 'node:assert/strict';
 import { ACTIVE_PRODUCTS } from '../data/catalog';
 import {
   addCartItem,
+  buildCartWhatsAppText,
   buildWhatsAppOrderText,
   buildWhatsAppUrl,
   calculateCartTotals,
   calculateDiscountPercent,
+  calculateSavingsAmount,
   filterProductsByCategoryAndQuery,
   formatPkr,
   removeCartItem,
+  sortProducts,
   updateCartItemQuantity,
   validateCodOrderForm,
 } from './storeLogic';
@@ -20,15 +23,18 @@ test('formatPkr formats Pakistani Rupee prices cleanly', () => {
   assert.equal(formatPkr(599), 'Rs. 599');
 });
 
-test('calculateDiscountPercent returns launch discount percentage for valid markdowns', () => {
+test('calculateDiscountPercent and calculateSavingsAmount compute markdowns cleanly', () => {
   assert.equal(calculateDiscountPercent(799, 999), 20);
+  assert.equal(calculateDiscountPercent(1599, 1999), 20);
   assert.equal(calculateDiscountPercent(3499, 4299), 19);
   assert.equal(calculateDiscountPercent(599, 799), 25);
   assert.equal(calculateDiscountPercent(3499), null);
   assert.equal(calculateDiscountPercent(999, 799), null);
+  assert.equal(calculateSavingsAmount(799, 999), 200);
+  assert.equal(calculateSavingsAmount(1599, 1999), 400);
 });
 
-test('filterProductsByCategoryAndQuery filters accurately across categories and search queries', () => {
+test('filterProductsByCategoryAndQuery and sortProducts work across categories and sort modes', () => {
   assert.equal(filterProductsByCategoryAndQuery(ACTIVE_PRODUCTS, 'all', '').length, 3);
   assert.equal(
     filterProductsByCategoryAndQuery(ACTIVE_PRODUCTS, 'organic-wellness', '').length,
@@ -46,6 +52,13 @@ test('filterProductsByCategoryAndQuery filters accurately across categories and 
     filterProductsByCategoryAndQuery(ACTIVE_PRODUCTS, 'winter-collection', 'thyme').length,
     0
   );
+
+  const byPriceAsc = sortProducts(ACTIVE_PRODUCTS, 'price-asc');
+  assert.equal(byPriceAsc[0].id, 'mens-winter-beanie-mask');
+  assert.equal(byPriceAsc[2].id, 'himalayan-shilajit-30g');
+
+  const byDiscountDesc = sortProducts(ACTIVE_PRODUCTS, 'discount-desc');
+  assert.equal(byDiscountDesc[0].id, 'mens-winter-beanie-mask');
 });
 
 test('cart state transitions add, merge, increment, decrement, remove, and compute savings', () => {
@@ -60,20 +73,30 @@ test('cart state transitions add, merge, increment, decrement, remove, and compu
   });
 
   cart = addCartItem(cart, {
-    productId: 'himalayan-shilajit-30g',
-    variantId: 'shilajit-30g',
-    name: 'Premium Himalayan Shilajit (30g)',
-    variantLabel: '30g Pure Resin Jar',
-    unitPrice: 3499,
-    image: '/assets/aistudio/Product_87b55521.jpeg',
+    productId: 'tumuro-wild-thyme',
+    variantId: 'tumuro-250g',
+    name: 'TUMURO (Wild Thyme)',
+    variantLabel: '250g Pouch',
+    unitPrice: 1599,
+    compareAtPrice: 1999,
+    image: '/assets/aistudio/product_tumuro_c65da430.jpeg',
   });
 
   cart = updateCartItemQuantity(cart, 'tumuro-wild-thyme::tumuro-100g', 1);
 
   const totals = calculateCartTotals(cart);
   assert.equal(totals.totalItems, 3);
-  assert.equal(totals.subtotalPkr, 799 * 2 + 3499);
-  assert.equal(totals.savingsPkr, 200 * 2);
+  assert.equal(totals.subtotalPkr, 799 * 2 + 1599);
+  assert.equal(totals.savingsPkr, 200 * 2 + 400);
+
+  const waCartText = buildCartWhatsAppText(
+    cart,
+    totals.subtotalPkr,
+    'Cash on Delivery · Est. 2–4 Working Days'
+  );
+  assert.match(waCartText, /100g Pouch/);
+  assert.match(waCartText, /250g Pouch/);
+  assert.match(waCartText, /Rs\. 3,197/);
 
   cart = removeCartItem(cart, 'tumuro-wild-thyme::tumuro-100g');
   assert.equal(cart.length, 1);
@@ -121,7 +144,7 @@ test('buildWhatsAppOrderText and buildWhatsAppUrl compose valid encoded WhatsApp
         productId: 'mens-winter-beanie-mask',
         variantId: 'beanie-mask-black',
         name: 'Men’s Winter Knitted Beanie Cap with Face Mask & Neck Warmer',
-        variantLabel: 'Black & Grey Trim · Free Size',
+        variantLabel: 'Black & Grey · Free Size',
         unitPrice: 599,
         image: '/assets/aistudio/123123PM_970742a8.jpeg',
         quantity: 2,
@@ -129,7 +152,7 @@ test('buildWhatsAppOrderText and buildWhatsAppUrl compose valid encoded WhatsApp
     ],
     subtotalPkr: 1198,
     savingsPkr: 0,
-    deliveryNote: 'COD courier fee confirmed prior to dispatch',
+    deliveryNote: 'Cash on Delivery · Est. 2–4 Working Days',
   });
 
   assert.match(text, /MK-10425/);

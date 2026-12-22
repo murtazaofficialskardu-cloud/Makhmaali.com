@@ -11,23 +11,23 @@ export const CATEGORIES: CategorySummary[] = [
   {
     id: 'organic-wellness',
     name: 'Organic & Wellness',
-    subtitle: 'Wild mountain herbs & PCSIR-certified Shilajit',
+    subtitle: 'Wild herbs & natural daily wellness',
     image: '/assets/aistudio/shilajit_e5f6b3b8.jpeg',
     status: 'active',
-    itemCountLabel: '2 Products Available',
+    itemCountLabel: 'Shop Collection',
   },
   {
     id: 'winter-collection',
     name: 'Winter Collection',
-    subtitle: 'Thermal knits, masks & cold-weather wear',
+    subtitle: 'Thermal knits & seasonal wear',
     image: WINTER_EDITORIAL_IMAGE,
     status: 'active',
-    itemCountLabel: '1 Active · Women Line Coming Soon',
+    itemCountLabel: 'Shop Collection',
   },
   {
     id: 'makeup-beauty',
     name: 'Makeup & Beauty',
-    subtitle: 'Curated skincare & clean color cosmetics',
+    subtitle: 'Skincare & everyday beauty',
     image: '/src/assets/images/coming_soon_makeup_beauty_1796906475332.jpg',
     status: 'coming-soon',
     itemCountLabel: 'Coming Soon',
@@ -35,7 +35,7 @@ export const CATEGORIES: CategorySummary[] = [
   {
     id: 'kitchen-home',
     name: 'Kitchen & Home',
-    subtitle: 'Kettles, teaware & everyday home essentials',
+    subtitle: 'Teaware & modern home essentials',
     image: '/src/assets/images/coming_soon_kitchen_home_1796906474198.jpg',
     status: 'coming-soon',
     itemCountLabel: 'Coming Soon',
@@ -51,9 +51,9 @@ export const ACTIVE_PRODUCTS: Product[] = [
     categoryId: 'organic-wellness',
     categoryLabel: 'Organic & Wellness',
     badgeText: '20% Off',
-    verifiedLabel: '100% Natural Mountain Herb',
+    verifiedLabel: '100% Natural Herb',
     shortDescription:
-      'Handpicked from high-altitude mountain peaks above 10,000 feet, Tumuro is a naturally caffeine-free wild thyme herbal tea crafted for soothing daily wellness.',
+      'Handpicked from mountain peaks above 10,000 ft, Tumuro is a naturally caffeine-free wild thyme herbal tea.',
     highlights: [
       'Handpicked from high-altitude mountain valleys above 10,000 ft',
       '100% organic, natural, and caffeine-free loose leaf tea',
@@ -62,22 +62,21 @@ export const ACTIVE_PRODUCTS: Product[] = [
     ],
     benefits: [
       'Supports natural immunity and everyday vitality',
-      'Soothing comfort for cough, throat irritation, and seasonal chills',
+      'Soothing comfort for throat irritation and seasonal chills',
       'Gentle digestive comfort after meals',
-      'Refreshing calming ritual to unwind from daily fatigue',
-      'Helps support balanced wellness and clear breathing',
+      'Calming caffeine-free ritual to unwind daily',
     ],
     usageGuideTitle: 'How to Prepare Tumuro Herbal Tea',
     usageGuideText:
       'Works smoothly in both electric kettles and stovetop utensils depending on your serving size. For 2–3 people, add 1 full teaspoon of Tumuro leaves to water and boil or simmer for 5–7 minutes (for a single cup, use about 1/2 teaspoon). Strain warm and optionally add honey or sugar to taste.',
     specifications: [
       { label: 'Category', value: 'Organic & Natural Herbal Tea' },
-      { label: 'Available Packs', value: '100g & 250g Resealable Pouch' },
+      { label: 'Pack Options', value: '100g & 250g Resealable Pouch' },
       { label: 'Caffeine', value: 'Naturally Caffeine-Free' },
       { label: 'Storage', value: 'Keep sealed in a cool, dry place' },
     ],
     disclaimer:
-      'Please consult a medical healthcare provider before using herbal infusions if you have a known medical condition, are taking medication, or are pregnant or nursing.',
+      'Consult a healthcare provider before using herbal infusions if you have a medical condition, take medication, or are pregnant or nursing.',
     images: ['/assets/aistudio/product_tumuro_c65da430.jpeg'],
     variants: [
       {
@@ -90,8 +89,8 @@ export const ACTIVE_PRODUCTS: Product[] = [
       {
         id: 'tumuro-250g',
         label: '250g Pouch',
-        price: 799,
-        compareAtPrice: 999,
+        price: 1599,
+        compareAtPrice: 1999,
         inStock: true,
       },
     ],
@@ -108,7 +107,7 @@ export const ACTIVE_PRODUCTS: Product[] = [
     certificationNote:
       'Independently PCSIR lab-tested and certified pure for heavy-metal safety and safe human consumption.',
     shortDescription:
-      'A+ grade natural Shilajit resin refined for export-grade purity and PCSIR lab-certified for safe daily use in a sealed 30g glass jar.',
+      'A+ grade pure Himalayan Shilajit resin, PCSIR lab-certified and sealed in a protective 30g glass jar.',
     highlights: [
       'A+ Grade natural mineral resin sourced from high mountain altitudes',
       'PCSIR lab-tested and certified pure with non-detectable heavy metals',
@@ -131,7 +130,7 @@ export const ACTIVE_PRODUCTS: Product[] = [
       { label: 'Packaging', value: 'UV Glass Jar + Protective Box' },
     ],
     disclaimer:
-      'PCSIR lab-certified for purity and safety. Natural wellness resin — consult your healthcare professional before use if pregnant, nursing, or under medical treatment.',
+      'PCSIR lab-certified for purity and safety. Consult your healthcare professional before use if pregnant, nursing, or under medical treatment.',
     images: [
       '/assets/aistudio/Product_87b55521.jpeg',
       '/assets/aistudio/shilajit_e5f6b3b8.jpeg',
@@ -139,7 +138,7 @@ export const ACTIVE_PRODUCTS: Product[] = [
     variants: [
       {
         id: 'shilajit-30g',
-        label: '30g Pure Resin Jar',
+        label: '30g Resin Jar',
         price: 3499,
         compareAtPrice: 4299,
         inStock: true,
@@ -156,13 +155,16 @@ export const ACTIVE_PRODUCTS: Product[] = [
     badgeText: '25% Off',
     verifiedLabel: '2-Piece Thermal Set',
     shortDescription:
-      'Stay warm outdoors with a classic stretch-fit knitted winter beanie paired with a matching fleece-lined face & neck warmer for wind protection and breathable comfort.',
+      'Stretch-fit knitted beanie paired with a fleece-lined face & neck warmer for wind protection.',
     highlights: [
       '2-piece set: knitted winter beanie cap + matching face & neck warmer',
       'Soft grey plush fleece inner lining seals warmth comfortably against cold wind',
       'Stretchable rib-knit outer shell designed for a clean snug fit',
       'Ideal for winter commuting, bike rides, northern travel, and evening walks',
     ],
+    usageGuideTitle: 'Wear & Care Guide',
+    usageGuideText:
+      'Wear the beanie and neck warmer together for full wind protection or separately as needed. Hand wash gently in cold water and air dry flat to preserve knit elasticity and fleece softness.',
     packageIncludes: [
       '1 × Knitted Winter Beanie Cap (Black with Grey Fleece Trim)',
       '1 × Matching Fleece-Lined Face & Neck Warmer',
@@ -177,7 +179,7 @@ export const ACTIVE_PRODUCTS: Product[] = [
     variants: [
       {
         id: 'beanie-mask-black',
-        label: 'Black & Grey Trim · Free Size',
+        label: 'Black & Grey · Free Size',
         price: 599,
         compareAtPrice: 799,
         inStock: true,
@@ -192,8 +194,7 @@ export const COMING_SOON_PRODUCTS: ComingSoonProduct[] = [
     name: 'Winter Collection for Women',
     categoryId: 'winter-collection',
     categoryLabel: 'Winter Collection',
-    description:
-      'Tailored winter shawls, textured knitwear sweaters, and cold-weather wraps curated for warmth and everyday elegance.',
+    description: 'Tailored shawls, textured knitwear & cold-weather wraps.',
     image: '/src/assets/images/coming_soon_women_winter_1796906474871.jpg',
     expectedNote: 'Coming Soon',
   },
@@ -202,8 +203,7 @@ export const COMING_SOON_PRODUCTS: ComingSoonProduct[] = [
     name: 'Makeup & Beauty Essentials',
     categoryId: 'makeup-beauty',
     categoryLabel: 'Makeup & Beauty',
-    description:
-      'Clean botanical serums, everyday lip colors, and velvet beauty tools curated for daily skincare and subtle radiance.',
+    description: 'Botanical serums, lip colors & everyday beauty tools.',
     image: '/src/assets/images/coming_soon_makeup_beauty_1796906475332.jpg',
     expectedNote: 'Coming Soon',
   },
@@ -212,8 +212,7 @@ export const COMING_SOON_PRODUCTS: ComingSoonProduct[] = [
     name: 'Kitchen & Home Collection',
     categoryId: 'kitchen-home',
     categoryLabel: 'Kitchen & Home',
-    description:
-      'Electric gooseneck kettles, stoneware tea cups, and thoughtful homeware crafted for modern tea rituals and living spaces.',
+    description: 'Electric gooseneck kettles, stoneware cups & homeware.',
     image: '/src/assets/images/coming_soon_kitchen_home_1796906474198.jpg',
     expectedNote: 'Coming Soon',
   },

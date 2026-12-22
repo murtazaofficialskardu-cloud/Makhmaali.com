@@ -7,11 +7,13 @@ import {
   Plus,
   ShoppingBag,
   Trash2,
+  Truck,
   X,
 } from 'lucide-react';
 import { STORE_CONFIG } from '../data/storeConfig';
 import type { CartItem, CodOrderForm, ConfirmedOrder } from '../types/store';
 import {
+  buildCartWhatsAppText,
   buildWhatsAppOrderText,
   buildWhatsAppUrl,
   calculateCartTotals,
@@ -215,7 +217,7 @@ export function CartDrawer({
                 Your cart is empty
               </p>
               <p className="mt-1 text-sm text-[#252525]/70 max-w-xs">
-                Add Tumuro Wild Thyme, PCSIR-verified Himalayan Shilajit, or our Winter Beanie Set to place a COD order.
+                Browse our collections and add items to order via Cash on Delivery or WhatsApp.
               </p>
               <button
                 type="button"
@@ -227,6 +229,13 @@ export function CartDrawer({
             </div>
           ) : view === 'cart' ? (
             <div className="space-y-4">
+              <div className="rounded-lg bg-[#EFECE3] border border-[#252525]/10 px-3.5 py-2.5 flex items-center gap-2.5 text-xs text-[#252525]/85">
+                <Truck className="w-4 h-4 text-[#0B3D26] shrink-0" aria-hidden="true" />
+                <span>
+                  <strong>Estimated Delivery: {STORE_CONFIG.estimatedDeliveryWindow}</strong> across Pakistan
+                </span>
+              </div>
+
               {items.map((item) => (
                 <div
                   key={item.key}
@@ -392,17 +401,31 @@ export function CartDrawer({
               </span>
             </div>
             <p className="text-[11px] text-[#252525]/65">
-              Payment Method: Cash on Delivery (Courier charge confirmed before dispatch)
+              Cash on Delivery · Est. {STORE_CONFIG.estimatedDeliveryWindow} (courier charge confirmed before dispatch)
             </p>
 
             {view === 'cart' ? (
-              <button
-                type="button"
-                onClick={() => setView('checkout')}
-                className="w-full py-3 rounded-md bg-[#0B3D26] text-[#F7F5EF] text-sm font-semibold hover:bg-[#072A1A] transition-colors"
-              >
-                Proceed to COD Checkout
-              </button>
+              <div className="space-y-2.5">
+                <a
+                  href={buildWhatsAppUrl(
+                    STORE_CONFIG.whatsappDialDigits,
+                    buildCartWhatsAppText(items, totals.subtotalPkr, STORE_CONFIG.deliveryShortNote)
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 rounded-md bg-[#C5A46D] text-[#252525] text-sm font-bold hover:bg-[#b5935a] transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>Order Cart on WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setView('checkout')}
+                  className="w-full py-3 rounded-md bg-[#0B3D26] text-[#F7F5EF] text-sm font-semibold hover:bg-[#072A1A] transition-colors"
+                >
+                  Proceed to COD Checkout
+                </button>
+              </div>
             ) : (
               <button
                 type="submit"

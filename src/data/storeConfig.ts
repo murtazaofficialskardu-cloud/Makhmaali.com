@@ -12,7 +12,8 @@ export const STORE_CONFIG = {
     facebookHandle: '/MakhmaaliStore',
     facebookUrl: 'https://www.facebook.com/MakhmaaliStore',
   },
+  estimatedDeliveryWindow: '2–4 Working Days',
   deliverySummary:
-    'Cash on Delivery (COD) available across Pakistan. Courier charges will be confirmed prior to dispatch.',
-  deliveryShortNote: 'Cash on Delivery · Courier charge confirmed on dispatch',
+    'Cash on Delivery (COD) across Pakistan · Estimated delivery in 2–4 working days (courier charges confirmed before dispatch).',
+  deliveryShortNote: 'Cash on Delivery · Est. 2–4 Working Days',
 };

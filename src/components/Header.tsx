@@ -20,8 +20,8 @@ const NAV_ITEMS: { label: string; category?: CategoryId; sectionId: string }[] =
   { label: 'Shop', category: 'all', sectionId: 'catalog' },
   { label: 'Organic & Wellness', category: 'organic-wellness', sectionId: 'catalog' },
   { label: 'Winter Collection', category: 'winter-collection', sectionId: 'catalog' },
-  { label: 'Makeup & Beauty', category: 'makeup-beauty', sectionId: 'upcoming' },
-  { label: 'Kitchen & Home', category: 'kitchen-home', sectionId: 'upcoming' },
+  { label: 'Makeup & Beauty', category: 'makeup-beauty', sectionId: 'catalog' },
+  { label: 'Kitchen & Home', category: 'kitchen-home', sectionId: 'catalog' },
 ];
 
 export function Header({
@@ -159,7 +159,7 @@ export function Header({
                 onSearchChange(e.target.value);
                 onScrollToSection('catalog');
               }}
-              placeholder="Search Tumuro Tea, Shilajit, Winter Beanie..."
+              placeholder="Search wellness, winter wear, beauty, kitchen & home..."
               className="w-full bg-white border border-[#252525]/15 rounded-md px-3 py-2 text-sm text-[#252525] placeholder:text-[#252525]/50 focus:outline-none focus:border-[#0B3D26]"
             />
             {searchQuery && (

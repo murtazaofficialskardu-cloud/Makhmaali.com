@@ -37,8 +37,8 @@ export function HeroSection({ onShopNow }: HeroSectionProps) {
             <h1 className="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#0B3D26] tracking-tight leading-[1.08] text-balance">
               MAKHMAALI STORE
             </h1>
-            <p className="mt-4 text-sm sm:text-base text-[#252525]/85 leading-relaxed max-w-md">
-              Curated organic Himalayan wellness, pure Shilajit resin, wild thyme herbal tea, and cold-weather essentials — crafted for everyday living.
+            <p className="mt-3 text-sm sm:text-base text-[#252525]/85 leading-relaxed max-w-md">
+              Fashion, organic wellness, beauty, and everyday home essentials delivered across Pakistan.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3.5">

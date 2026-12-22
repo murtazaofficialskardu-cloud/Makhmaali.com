@@ -29,7 +29,7 @@ export function CategorySection({
             Shop By Category
           </h2>
           <p className="mt-1 text-sm text-[#252525]/70">
-            Active Himalayan essentials alongside upcoming seasonal collections.
+            Explore curated departments and upcoming seasonal launches.
           </p>
         </div>
 
@@ -55,7 +55,7 @@ export function CategorySection({
               type="button"
               onClick={() => {
                 onSelectCategory(category.id);
-                onScrollToSection(category.status === 'active' ? 'catalog' : 'upcoming');
+                onScrollToSection('catalog');
               }}
               className={`group text-left rounded-xl overflow-hidden bg-white border transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#0B3D26] ${
                 isSelected

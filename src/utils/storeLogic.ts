@@ -4,6 +4,7 @@ import type {
   CodOrderForm,
   ConfirmedOrder,
   Product,
+  SortOption,
 } from '../types/store';
 
 export function formatPkr(amount: number): string {
@@ -19,6 +20,16 @@ export function calculateDiscountPercent(
     return null;
   }
   return Math.round(((compareAtPrice - price) / compareAtPrice) * 100);
+}
+
+export function calculateSavingsAmount(
+  price: number,
+  compareAtPrice?: number
+): number {
+  if (!compareAtPrice || compareAtPrice <= price) {
+    return 0;
+  }
+  return Math.round(compareAtPrice - price);
 }
 
 export function filterProductsByCategoryAndQuery(
@@ -41,6 +52,22 @@ export function filterProductsByCategoryAndQuery(
       .join(' ')
       .toLowerCase();
     return haystack.includes(normalizedQuery);
+  });
+}
+
+export function sortProducts(products: Product[], sortBy: SortOption): Product[] {
+  if (sortBy === 'featured') {
+    return [...products];
+  }
+  return [...products].sort((a, b) => {
+    const varA = a.variants[0];
+    const varB = b.variants[0];
+    if (sortBy === 'price-asc') {
+      return varA.price - varB.price;
+    }
+    const discA = calculateDiscountPercent(varA.price, varA.compareAtPrice) ?? 0;
+    const discB = calculateDiscountPercent(varB.price, varB.compareAtPrice) ?? 0;
+    return discB - discA;
   });
 }
 
@@ -138,6 +165,28 @@ export function validateCodOrderForm(form: CodOrderForm): {
 export function createOrderNumber(seedMs: number = Date.now()): string {
   const suffix = String(seedMs).slice(-5);
   return `MK-${suffix}`;
+}
+
+export function buildCartWhatsAppText(
+  items: CartItem[],
+  subtotalPkr: number,
+  deliveryNote: string
+): string {
+  const lines = [
+    'Assalam-o-Alaikum MAKHMAALI STORE!',
+    'I would like to order the following items (Cash on Delivery):',
+    '',
+    ...items.map(
+      (item, idx) =>
+        `${idx + 1}. ${item.name} (${item.variantLabel}) x${item.quantity} = ${formatPkr(
+          item.unitPrice * item.quantity
+        )}`
+    ),
+    '',
+    `Total Amount: ${formatPkr(subtotalPkr)}`,
+    `Delivery: ${deliveryNote}`,
+  ];
+  return lines.join('\n');
 }
 
 export function buildWhatsAppOrderText(order: ConfirmedOrder): string {

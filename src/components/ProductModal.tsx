@@ -7,11 +7,17 @@ import {
   Plus,
   ShieldCheck,
   ShoppingCart,
+  Truck,
   X,
 } from 'lucide-react';
 import { STORE_CONFIG } from '../data/storeConfig';
 import type { Product } from '../types/store';
-import { buildWhatsAppUrl, calculateDiscountPercent, formatPkr } from '../utils/storeLogic';
+import {
+  buildWhatsAppUrl,
+  calculateDiscountPercent,
+  calculateSavingsAmount,
+  formatPkr,
+} from '../utils/storeLogic';
 import { ResilientImage } from './ResilientImage';
 
 interface ProductModalProps {
@@ -27,6 +33,8 @@ interface ProductModalProps {
   onToggleWishlist: (productId: string) => void;
 }
 
+type ModalTab = 'overview' | 'usage' | 'specs';
+
 export function ProductModal({
   product,
   isWishlisted,
@@ -37,12 +45,14 @@ export function ProductModal({
   const [selectedImageIdx, setSelectedImageIdx] = useState(0);
   const [selectedVariantId, setSelectedVariantId] = useState('');
   const [quantity, setQuantity] = useState(1);
+  const [activeTab, setActiveTab] = useState<ModalTab>('overview');
 
   useEffect(() => {
     if (product) {
       setSelectedImageIdx(0);
       setSelectedVariantId(product.variants[0]?.id ?? '');
       setQuantity(1);
+      setActiveTab('overview');
     }
   }, [product]);
 
@@ -63,6 +73,10 @@ export function ProductModal({
     activeVariant.price,
     activeVariant.compareAtPrice
   );
+  const savingsAmt = calculateSavingsAmount(
+    activeVariant.price,
+    activeVariant.compareAtPrice
+  );
 
   const whatsappDirectUrl = buildWhatsAppUrl(
     STORE_CONFIG.whatsappDialDigits,
@@ -70,6 +84,12 @@ export function ProductModal({
       activeVariant.price * quantity
     )}.`
   );
+
+  const tabs: { id: ModalTab; label: string }[] = [
+    { id: 'overview', label: 'Overview' },
+    { id: 'usage', label: 'How to Use' },
+    { id: 'specs', label: 'Specs & Delivery' },
+  ];
 
   return (
     <div
@@ -149,7 +169,7 @@ export function ProductModal({
               <p className="mt-1 text-sm font-medium text-[#0B3D26]">{product.tagline}</p>
             </div>
 
-            <div className="flex items-baseline gap-3 pb-4 border-b border-[#252525]/10">
+            <div className="flex items-baseline gap-3 pb-4 border-b border-[#252525]/10 flex-wrap">
               <span className="font-display text-2xl sm:text-3xl font-bold text-[#0B3D26] tabular-nums">
                 {formatPkr(activeVariant.price)}
               </span>
@@ -159,15 +179,11 @@ export function ProductModal({
                 </span>
               )}
               {discountPct !== null && (
-                <span className="px-2 py-0.5 rounded bg-[#0B3D26] text-[#F7F5EF] text-xs font-semibold">
-                  Save {discountPct}%
+                <span className="px-2 py-0.5 rounded bg-[#0B3D26] text-[#F7F5EF] text-xs font-semibold tabular-nums">
+                  Save {formatPkr(savingsAmt)} (-{discountPct}%)
                 </span>
               )}
             </div>
-
-            <p className="text-sm text-[#252525]/85 leading-relaxed">
-              {product.shortDescription}
-            </p>
 
             <div>
               <span className="block text-xs font-semibold text-[#252525] mb-2">
@@ -195,8 +211,8 @@ export function ProductModal({
             </div>
 
             <div className="space-y-2.5 pt-1">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex items-center rounded-md border border-[#252525]/20 bg-white">
+              <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+                <div className="inline-flex items-center rounded-md border border-[#252525]/20 bg-white shrink-0">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
@@ -205,7 +221,7 @@ export function ProductModal({
                   >
                     <Minus className="w-4 h-4" />
                   </button>
-                  <span className="w-10 text-center text-sm font-semibold tabular-nums">
+                  <span className="w-8 text-center text-sm font-semibold tabular-nums">
                     {quantity}
                   </span>
                   <button
@@ -224,7 +240,7 @@ export function ProductModal({
                     onAddToCart(product, activeVariant.id, quantity, false);
                     onClose();
                   }}
-                  className="flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#0B3D26] text-[#F7F5EF] text-sm font-semibold hover:bg-[#072A1A] transition-colors whitespace-nowrap"
+                  className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-[#0B3D26] text-[#F7F5EF] text-sm font-semibold hover:bg-[#072A1A] transition-colors whitespace-nowrap"
                 >
                   <ShoppingCart className="w-4 h-4" aria-hidden="true" />
                   <span>Add to Cart</span>
@@ -236,7 +252,7 @@ export function ProductModal({
                     onAddToCart(product, activeVariant.id, quantity, true);
                     onClose();
                   }}
-                  className="flex-1 min-w-[150px] px-5 py-3 rounded-md bg-[#C5A46D] text-[#252525] text-sm font-bold hover:bg-[#b5935a] transition-colors whitespace-nowrap"
+                  className="flex-1 min-w-[125px] px-4 py-3 rounded-md bg-[#C5A46D] text-[#252525] text-sm font-bold hover:bg-[#b5935a] transition-colors whitespace-nowrap"
                 >
                   Buy Now (COD)
                 </button>
@@ -245,7 +261,7 @@ export function ProductModal({
                   type="button"
                   onClick={() => onToggleWishlist(product.id)}
                   aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
-                  className="p-3 rounded-md border border-[#252525]/20 bg-white text-[#252525] hover:text-[#0B3D26]"
+                  className="p-3 rounded-md border border-[#252525]/20 bg-white text-[#252525] hover:text-[#0B3D26] shrink-0"
                 >
                   <Heart
                     className={`w-4 h-4 ${isWishlisted ? 'fill-[#0B3D26] text-[#0B3D26]' : ''}`}
@@ -264,82 +280,133 @@ export function ProductModal({
               </a>
             </div>
 
-            {product.certificationNote && (
-              <div className="rounded-lg bg-white border border-[#0B3D26]/20 p-3.5 flex items-start gap-2.5">
-                <ShieldCheck className="w-5 h-5 text-[#0B3D26] shrink-0 mt-0.5" />
-                <p className="text-xs sm:text-sm text-[#252525]/85 leading-relaxed">
-                  {product.certificationNote}
-                </p>
+            <div className="pt-2 border-t border-[#252525]/10 space-y-4">
+              <div
+                role="tablist"
+                aria-label="Product details tabs"
+                className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#EFECE3] border border-[#252525]/10 w-fit"
+              >
+                {tabs.map((tab) => {
+                  const selected = activeTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      role="tab"
+                      type="button"
+                      aria-selected={selected}
+                      onClick={() => setActiveTab(tab.id)}
+                      className={`px-3.5 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap ${
+                        selected
+                          ? 'bg-[#0B3D26] text-[#F7F5EF]'
+                          : 'text-[#252525]/80 hover:text-[#0B3D26]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
               </div>
-            )}
 
-            <div className="space-y-4 pt-2 border-t border-[#252525]/10">
-              <div>
-                <h3 className="font-display text-sm font-bold text-[#252525] mb-2">
-                  Product Highlights
-                </h3>
-                <ul className="space-y-1.5 text-sm text-[#252525]/80">
-                  {product.highlights.map((h) => (
-                    <li key={h} className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {product.packageIncludes && (
-                <div>
-                  <h3 className="font-display text-sm font-bold text-[#252525] mb-2">
-                    Package Includes
-                  </h3>
-                  <ul className="space-y-1 text-sm text-[#252525]/80">
-                    {product.packageIncludes.map((item) => (
-                      <li key={item}>· {item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {product.usageGuideText && (
-                <div className="rounded-lg bg-[#EFECE3] p-4">
-                  <h3 className="font-display text-sm font-bold text-[#0B3D26] mb-1">
-                    {product.usageGuideTitle || 'How to Use'}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#252525]/85 leading-relaxed">
-                    {product.usageGuideText}
+              {activeTab === 'overview' && (
+                <div className="space-y-4">
+                  <p className="text-sm text-[#252525]/85 leading-relaxed">
+                    {product.shortDescription}
                   </p>
-                </div>
-              )}
 
-              {product.benefits && (
-                <div>
-                  <h3 className="font-display text-sm font-bold text-[#252525] mb-2">
-                    Key Benefits
-                  </h3>
-                  <ul className="space-y-1 text-xs sm:text-sm text-[#252525]/80">
-                    {product.benefits.map((b) => (
-                      <li key={b}>· {b}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {product.specifications && (
-                <div className="rounded-lg bg-white border border-[#252525]/10 divide-y divide-[#252525]/10 text-xs">
-                  {product.specifications.map((spec) => (
-                    <div key={spec.label} className="flex justify-between gap-4 px-3.5 py-2.5">
-                      <span className="text-[#252525]/70">{spec.label}</span>
-                      <span className="font-semibold text-[#252525] text-right">{spec.value}</span>
+                  {product.certificationNote && (
+                    <div className="rounded-lg bg-white border border-[#0B3D26]/20 p-3 flex items-start gap-2.5">
+                      <ShieldCheck className="w-4 h-4 text-[#0B3D26] shrink-0 mt-0.5" />
+                      <p className="text-xs text-[#252525]/85 leading-relaxed">
+                        {product.certificationNote}
+                      </p>
                     </div>
-                  ))}
+                  )}
+
+                  <div>
+                    <h3 className="font-display text-sm font-bold text-[#252525] mb-2">
+                      Key Highlights
+                    </h3>
+                    <ul className="space-y-1.5 text-sm text-[#252525]/80">
+                      {product.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2">
+                          <Check className="w-4 h-4 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {product.packageIncludes && (
+                    <div>
+                      <h3 className="font-display text-sm font-bold text-[#252525] mb-1.5">
+                        Package Includes
+                      </h3>
+                      <ul className="space-y-1 text-xs sm:text-sm text-[#252525]/80">
+                        {product.packageIncludes.map((item) => (
+                          <li key={item}>· {item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {product.benefits && (
+                    <div>
+                      <h3 className="font-display text-sm font-bold text-[#252525] mb-1.5">
+                        Benefits
+                      </h3>
+                      <ul className="space-y-1 text-xs sm:text-sm text-[#252525]/80">
+                        {product.benefits.map((b) => (
+                          <li key={b}>· {b}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {product.disclaimer && (
-                <p className="text-[11px] text-[#252525]/65 leading-relaxed">
-                  <strong>Note:</strong> {product.disclaimer}
-                </p>
+              {activeTab === 'usage' && (
+                <div className="space-y-3">
+                  <div className="rounded-lg bg-[#EFECE3] p-4">
+                    <h3 className="font-display text-sm font-bold text-[#0B3D26] mb-1">
+                      {product.usageGuideTitle || 'How to Use'}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#252525]/85 leading-relaxed">
+                      {product.usageGuideText ||
+                        'Ready for everyday use. Follow included label guidance for best results.'}
+                    </p>
+                  </div>
+
+                  {product.disclaimer && (
+                    <p className="text-xs text-[#252525]/70 leading-relaxed">
+                      <strong>Note:</strong> {product.disclaimer}
+                    </p>
+                  )}
+                </div>
+              )}
+
+              {activeTab === 'specs' && (
+                <div className="space-y-3">
+                  {product.specifications && (
+                    <div className="rounded-lg bg-white border border-[#252525]/10 divide-y divide-[#252525]/10 text-xs">
+                      {product.specifications.map((spec) => (
+                        <div key={spec.label} className="flex justify-between gap-4 px-3.5 py-2.5">
+                          <span className="text-[#252525]/70">{spec.label}</span>
+                          <span className="font-semibold text-[#252525] text-right">{spec.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="rounded-lg bg-[#EFECE3] p-3.5 flex items-start gap-2.5 text-xs text-[#252525]/85">
+                    <Truck className="w-4 h-4 text-[#0B3D26] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <p className="font-semibold text-[#0B3D26]">
+                        Estimated Delivery: {STORE_CONFIG.estimatedDeliveryWindow}
+                      </p>
+                      <p className="mt-0.5 text-[#252525]/75">{STORE_CONFIG.deliverySummary}</p>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           </div>
