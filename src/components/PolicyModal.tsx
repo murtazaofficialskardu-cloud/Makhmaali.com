@@ -54,7 +54,7 @@ const POLICY_CONTENT: Record<
       `WhatsApp & Direct Orders: ${STORE_CONFIG.whatsappNumberDisplay}`,
       `Email Support: ${STORE_CONFIG.supportEmail}`,
       `Support Hours: ${STORE_CONFIG.supportHours}`,
-      `Social Channels: Instagram ${STORE_CONFIG.social.instagramHandle} · Facebook ${STORE_CONFIG.social.facebookHandle}`,
+      `Social Channels: Instagram (${STORE_CONFIG.social.instagramHandle}) · Facebook (${STORE_CONFIG.social.facebookHandle}) · TikTok (${STORE_CONFIG.social.tiktokHandle})`,
     ],
   },
 };

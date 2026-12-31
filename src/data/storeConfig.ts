@@ -7,10 +7,12 @@ export const STORE_CONFIG = {
   supportEmail: 'support@makhmaalistore.com',
   supportHours: 'Monday – Saturday · 10:00 AM – 8:00 PM PKT',
   social: {
-    instagramHandle: '/MakhmaaliStore',
-    instagramUrl: 'https://www.instagram.com/MakhmaaliStore',
-    facebookHandle: '/MakhmaaliStore',
-    facebookUrl: 'https://www.facebook.com/MakhmaaliStore',
+    instagramHandle: '@makhmaalistore',
+    instagramUrl: 'https://www.instagram.com/makhmaalistore/?hl=en',
+    facebookHandle: 'MAKHMAALI STORE',
+    facebookUrl: 'https://www.facebook.com/profile.php?id=61598113163957',
+    tiktokHandle: '@makhmaalistore.com',
+    tiktokUrl: 'https://www.tiktok.com/@makhmaalistore.com?lang=en',
   },
   estimatedDeliveryWindow: '2–4 Working Days',
   deliverySummary:

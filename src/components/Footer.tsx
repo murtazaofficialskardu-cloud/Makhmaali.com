@@ -257,7 +257,7 @@ export function Footer({
                 rel="noopener noreferrer"
                 className="hover:underline whitespace-nowrap"
               >
-                Instagram ({STORE_CONFIG.social.instagramHandle})
+                Instagram
               </a>
               <a
                 href={STORE_CONFIG.social.facebookUrl}
@@ -265,7 +265,15 @@ export function Footer({
                 rel="noopener noreferrer"
                 className="hover:underline whitespace-nowrap"
               >
-                Facebook ({STORE_CONFIG.social.facebookHandle})
+                Facebook
+              </a>
+              <a
+                href={STORE_CONFIG.social.tiktokUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline whitespace-nowrap"
+              >
+                TikTok
               </a>
               <a
                 href={buildWhatsAppUrl(
